@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { streamResponse } from "@lovable.dev/ai-gateway";
 import { z } from "zod";
+import { AI_MODEL } from "@/lib/ai-config.server";
 import { MENTOR_RULES, mentorContext } from "@/lib/mentor.server";
 
 const Body = z.object({
@@ -20,7 +21,7 @@ export const Route = createFileRoute("/api/mentor")({
         if (!ctx) return new Response("Unknown question", { status: 404 });
         try {
           const stream = await streamResponse({
-            model: "openai/gpt-6-astra",
+            model: AI_MODEL,
             instructions: `${MENTOR_RULES}\n\n${ctx}`,
             input: messages.map((m) => ({ role: m.role, content: m.content })),
           });
