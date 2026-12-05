@@ -83,9 +83,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Binary Search Academy — Learn by Thinking" },
-      { name: "description", content: "Master binary search with animated walkthroughs, an AI mentor, adaptive practice and analytics." },
+      {
+        name: "description",
+        content:
+          "Master binary search with animated walkthroughs, an AI mentor, adaptive practice and analytics.",
+      },
       { property: "og:title", content: "Binary Search Academy — Learn by Thinking" },
-      { property: "og:description", content: "Master binary search with animated walkthroughs, an AI mentor, adaptive practice and analytics." },
+      {
+        property: "og:description",
+        content:
+          "Master binary search with animated walkthroughs, an AI mentor, adaptive practice and analytics.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -98,7 +106,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Fraunces:wght@400;500;600;700&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Fraunces:wght@400;500;600;700&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -127,14 +138,21 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground">Skip to main content</a>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
+      >
+        Skip to main content
+      </a>
       <SiteHeader />
       <main id="main-content" tabIndex={-1} className="min-h-[calc(100vh-4rem)]">
         <Outlet />
       </main>
       <footer className="border-t border-primary/10 bg-stage/40 px-4 py-8 text-center">
         <p className="font-display text-sm font-semibold">Binary Search Academy</p>
-        <p className="mt-1 text-xs text-muted-foreground">See the decision · Explain your thinking · Master the pattern</p>
+        <p className="mt-1 text-xs text-muted-foreground">
+          See the decision · Explain your thinking · Master the pattern
+        </p>
       </footer>
     </QueryClientProvider>
   );

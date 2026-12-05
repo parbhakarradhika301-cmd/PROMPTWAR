@@ -4,7 +4,6 @@ import { MentorRequest } from "@/lib/mentor-schema";
 import { AI_MODEL } from "@/lib/ai-config.server";
 import { MENTOR_RULES, mentorContext } from "@/lib/mentor.server";
 
-
 export const Route = createFileRoute("/api/mentor")({
   server: {
     handlers: {
@@ -25,20 +24,37 @@ export const Route = createFileRoute("/api/mentor")({
             async start(controller) {
               try {
                 for await (const ev of stream) {
-                  if (ev.type === "response.output_text.delta") controller.enqueue(enc.encode(ev.delta));
+                  if (ev.type === "response.output_text.delta")
+                    controller.enqueue(enc.encode(ev.delta));
                 }
               } catch (e) {
                 console.error("mentor stream error", e);
-                controller.enqueue(enc.encode("\n\n_The mentor lost connection. Please try again._"));
+                controller.enqueue(
+                  enc.encode("\n\n_The mentor lost connection. Please try again._"),
+                );
               }
               controller.close();
             },
           });
-          return new Response(body, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff" } });
+          return new Response(body, {
+            headers: {
+              "content-type": "text/plain; charset=utf-8",
+              "cache-control": "no-store",
+              "x-content-type-options": "nosniff",
+            },
+          });
         } catch (e) {
           console.error("mentor error", e);
-          const status = typeof e === "object" && e && "status" in e && typeof e.status === "number" ? e.status : 500;
-          const msg = status === 429 ? "The mentor is busy right now. Please wait a moment and try again." : status === 402 ? "The AI mentor has run out of credits for this workspace." : "The mentor couldn't respond. Please try again.";
+          const status =
+            typeof e === "object" && e && "status" in e && typeof e.status === "number"
+              ? e.status
+              : 500;
+          const msg =
+            status === 429
+              ? "The mentor is busy right now. Please wait a moment and try again."
+              : status === 402
+                ? "The AI mentor has run out of credits for this workspace."
+                : "The mentor couldn't respond. Please try again.";
           return new Response(msg, { status: status === 429 || status === 402 ? status : 500 });
         }
       },

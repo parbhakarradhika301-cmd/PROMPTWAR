@@ -1,6 +1,7 @@
 // The hackathon Concept Card — the tutor's only source of truth.
 export const CARD = {
-  objective: "Explain how Binary Search works on a sorted array, trace the changes to its search boundaries, and identify the position of a target element.",
+  objective:
+    "Explain how Binary Search works on a sorted array, trace the changes to its search boundaries, and identify the position of a target element.",
   array: [3, 8, 12, 17, 23, 31, 38, 42, 56],
   target: 31,
   notes: `Binary Search finds an element in a sorted collection by repeatedly dividing the search range into two halves.
@@ -16,10 +17,14 @@ Input must be sorted ascending; indexing starts at 0; each iteration eliminates 
     { it: 2, low: 5, high: 8, mid: 6, value: 38, decision: "31 is smaller. Set high = 5" },
     { it: 3, low: 5, high: 5, mid: 5, value: 31, decision: "Target found" },
   ],
-  correctness: "Correct when it gives the mid sequence 4, 6, 5, the correct low/high updates, the final index 5, and 3 middle elements inspected. Equivalent explanations or tables are accepted.",
-  hint1Guide: "Guide the learner to calculate the first middle index and compare its value with the target.",
-  hint2Guide: "Help the learner narrow the remaining search range based on the first comparison, without directly revealing the final answer.",
-  extension: "Trace a search where the target is absent, e.g. target 6 in [1, 4, 7, 10, 13], and explain why it stops when low > high.",
+  correctness:
+    "Correct when it gives the mid sequence 4, 6, 5, the correct low/high updates, the final index 5, and 3 middle elements inspected. Equivalent explanations or tables are accepted.",
+  hint1Guide:
+    "Guide the learner to calculate the first middle index and compare its value with the target.",
+  hint2Guide:
+    "Help the learner narrow the remaining search range based on the first comparison, without directly revealing the final answer.",
+  extension:
+    "Trace a search where the target is absent, e.g. target 6 in [1, 4, 7, 10, 13], and explain why it stops when low > high.",
   codeTests: [
     { arr: [3, 8, 12, 17, 23, 31, 38, 42, 56], target: 31, expected: 5 },
     { arr: [2, 5, 9, 14, 18, 21, 27], target: 2, expected: 0 },

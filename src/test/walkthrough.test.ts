@@ -10,13 +10,22 @@ describe("Every-question animated review", () => {
     for (const q of QUESTIONS) {
       const frames = dryRunFrames(q.dryRun);
       expect(frames.length, q.slug).toBeGreaterThan(1);
-      expect(frames.every((f) => f.note.trim().length > 0), q.slug).toBe(true);
+      expect(
+        frames.every((f) => f.note.trim().length > 0),
+        q.slug,
+      ).toBe(true);
       if (q.dryRun.type === "array") {
         const run = runArray(q.dryRun.mode, q.dryRun.arr, q.dryRun.target);
         expect(frames.map((f) => f.mid)).toEqual(run.steps.map((s) => s.mid));
         expect(frames.at(-1)?.note).toBe(run.steps.at(-1)?.note);
       } else if (q.dryRun.type === "answer") {
-        const run = runAnswer(q.dryRun.lo, q.dryRun.hi, q.dryRun.goal, q.dryRun.pred, q.dryRun.describe);
+        const run = runAnswer(
+          q.dryRun.lo,
+          q.dryRun.hi,
+          q.dryRun.goal,
+          q.dryRun.pred,
+          q.dryRun.describe,
+        );
         expect(frames.at(-1)?.range?.ans).toBe(run.result);
       } else expect(frames.map((f) => f.note)).toEqual(q.dryRun.steps);
     }
@@ -28,8 +37,12 @@ describe("Every-question animated review", () => {
       expect(frames.length, q.id).toBeGreaterThan(1);
       expect(frames.at(-1)?.note, q.id).toBe(q.explanation);
       if (q.trace) {
-        expect(frames.slice(1, -1).map((f) => f.mid)).toEqual(q.trace.map((t) => q.array ? t.mid : undefined));
-        expect(frames.slice(1, -1).map((f) => f.note)).toEqual(q.trace.map((t) => `${t.comparison}. ${t.action}`));
+        expect(frames.slice(1, -1).map((f) => f.mid)).toEqual(
+          q.trace.map((t) => (q.array ? t.mid : undefined)),
+        );
+        expect(frames.slice(1, -1).map((f) => f.note)).toEqual(
+          q.trace.map((t) => `${t.comparison}. ${t.action}`),
+        );
       } else expect(frames.slice(1, -1).map((f) => f.note)).toEqual(q.hints);
     }
   });

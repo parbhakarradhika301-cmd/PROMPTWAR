@@ -34,7 +34,8 @@ Hints you may use: ${q.hints.join(" | ")}
 Correct answer (PRIVATE, never state it directly; guide the student to it): ${JSON.stringify(q.answer)}
 Explanation (PRIVATE until the student answers correctly): ${q.explanation}`;
   }
-  if (kind === "general") return "The student is exploring binary search in general. Start from what they ask.";
+  if (kind === "general")
+    return "The student is exploring binary search in general. Start from what they ask.";
   return null;
 }
 

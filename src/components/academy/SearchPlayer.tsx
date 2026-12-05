@@ -24,8 +24,9 @@ export function SearchPlayer({ arr, target }: { arr: number[]; target: number })
   const s = step[p.idx];
   if (!s) return null;
   const isWaiting = waiting(p.idx);
-  const v = s.mid != null ? arr[s.mid] ?? 0 : null;
-  const branch: Branch | null = v == null ? null : v === target ? "equal" : v < target ? "smaller" : "larger";
+  const v = s.mid != null ? (arr[s.mid] ?? 0) : null;
+  const branch: Branch | null =
+    v == null ? null : v === target ? "equal" : v < target ? "smaller" : "larger";
   const comparisons = step.slice(0, p.idx + 1).filter((x) => x.mid != null).length;
   const remaining = Math.max(0, s.high - s.low + 1);
   const pick = picks[p.idx];
@@ -33,14 +34,40 @@ export function SearchPlayer({ arr, target }: { arr: number[]; target: number })
   return (
     <div className="space-y-5 rounded-2xl border bg-card p-4 sm:p-6">
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-        <span>Target <b className="font-mono text-primary">{target}</b></span>
-        <span>Still possible <b className="font-mono">{s.final && run.result >= 0 ? 1 : remaining}</b></span>
-        <span>Comparisons <b className="font-mono">{comparisons}</b></span>
+        <span>
+          Target <b className="font-mono text-primary">{target}</b>
+        </span>
+        <span>
+          Still possible <b className="font-mono">{s.final && run.result >= 0 ? 1 : remaining}</b>
+        </span>
+        <span>
+          Comparisons <b className="font-mono">{comparisons}</b>
+        </span>
         <label className="ml-auto flex items-center gap-2 text-muted-foreground">
-          <Switch checked={predict} onCheckedChange={(c) => { setPredict(c); setPicks({}); p.restart(); }} /> Let me predict each comparison
+          <Switch
+            checked={predict}
+            onCheckedChange={(c) => {
+              setPredict(c);
+              setPicks({});
+              p.restart();
+            }}
+          />{" "}
+          Let me predict each comparison
         </label>
       </div>
-      <ArrayAnim arr={arr} low={s.final && run.result >= 0 ? run.result : s.low} high={s.final && run.result >= 0 ? run.result : s.high} mid={s.mid} found={s.final && run.result >= 0 ? run.result : s.mid != null && branch === "equal" && !isWaiting ? s.mid : null} />
+      <ArrayAnim
+        arr={arr}
+        low={s.final && run.result >= 0 ? run.result : s.low}
+        high={s.final && run.result >= 0 ? run.result : s.high}
+        mid={s.mid}
+        found={
+          s.final && run.result >= 0
+            ? run.result
+            : s.mid != null && branch === "equal" && !isWaiting
+              ? s.mid
+              : null
+        }
+      />
       <div className="grid gap-2 sm:grid-cols-3">
         {BRANCHES.map((b) => {
           const taken = !isWaiting && branch === b.id;
@@ -53,7 +80,9 @@ export function SearchPlayer({ arr, target }: { arr: number[]; target: number })
               onClick={() => setPicks((x) => ({ ...x, [p.idx]: b.id }))}
               className={cn(
                 "rounded-xl border p-3 text-left transition-all duration-300",
-                isWaiting ? "cursor-pointer hover:border-primary hover:bg-accent" : "cursor-default",
+                isWaiting
+                  ? "cursor-pointer hover:border-primary hover:bg-accent"
+                  : "cursor-default",
                 branch && !isWaiting ? (taken ? "border-primary bg-primary/10" : "opacity-35") : "",
                 wrongPick && "border-dashed border-destructive opacity-100",
               )}
@@ -64,13 +93,36 @@ export function SearchPlayer({ arr, target }: { arr: number[]; target: number })
           );
         })}
       </div>
-      <div className="min-h-16 rounded-xl bg-muted/60 p-3 text-sm leading-relaxed" aria-live="polite">
+      <div
+        className="min-h-16 rounded-xl bg-muted/60 p-3 text-sm leading-relaxed"
+        aria-live="polite"
+      >
         {isWaiting && v != null ? (
-          <span>mid = {s.low} + ({s.high} − {s.low}) / 2 = <b>{s.mid}</b>. Is <b className="font-mono">{v}</b> equal to, smaller than, or larger than <b className="font-mono">{target}</b>? Pick a path above.</span>
+          <span>
+            mid = {s.low} + ({s.high} − {s.low}) / 2 = <b>{s.mid}</b>. Is{" "}
+            <b className="font-mono">{v}</b> equal to, smaller than, or larger than{" "}
+            <b className="font-mono">{target}</b>? Pick a path above.
+          </span>
         ) : (
           <>
-            {predict && pick && <span className={cn("mr-2 font-semibold", pick === branch ? "text-success" : "text-destructive")}>{pick === branch ? "Correct!" : "Not quite —"}</span>}
-            {s.final && run.result === -1 ? <span>low ({s.low}) has passed high ({s.high}). <b>Nothing is left to search</b>, so the answer is −1.</span> : s.note}
+            {predict && pick && (
+              <span
+                className={cn(
+                  "mr-2 font-semibold",
+                  pick === branch ? "text-success" : "text-destructive",
+                )}
+              >
+                {pick === branch ? "Correct!" : "Not quite —"}
+              </span>
+            )}
+            {s.final && run.result === -1 ? (
+              <span>
+                low ({s.low}) has passed high ({s.high}). <b>Nothing is left to search</b>, so the
+                answer is −1.
+              </span>
+            ) : (
+              s.note
+            )}
           </>
         )}
       </div>

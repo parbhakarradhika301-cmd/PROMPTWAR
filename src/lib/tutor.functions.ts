@@ -3,8 +3,17 @@ import { z } from "zod";
 import { gatewayAi, runTurn } from "./tutor.server";
 
 const Input = z.object({
-  state: z.object({ turn: z.number().int().min(0).max(3), hints: z.number().int().min(0).max(2), clarified: z.boolean(), done: z.boolean(), label: z.enum(["Demonstrated Understanding", "Developing", "Getting Started"]).nullable(), misconceptions: z.array(z.string().max(60)).max(5) }),
-  history: z.array(z.object({ role: z.enum(["learner", "tutor"]), text: z.string().max(4000) })).max(12),
+  state: z.object({
+    turn: z.number().int().min(0).max(3),
+    hints: z.number().int().min(0).max(2),
+    clarified: z.boolean(),
+    done: z.boolean(),
+    label: z.enum(["Demonstrated Understanding", "Developing", "Getting Started"]).nullable(),
+    misconceptions: z.array(z.string().max(60)).max(5),
+  }),
+  history: z
+    .array(z.object({ role: z.enum(["learner", "tutor"]), text: z.string().max(4000) }))
+    .max(12),
   text: z.string().max(2000),
   solutionButton: z.boolean(),
 });
