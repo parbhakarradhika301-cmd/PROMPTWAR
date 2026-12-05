@@ -45,4 +45,4 @@
 - [x] Drop Gemini setup at the owner's request and document the public hosted link as the judge entry point
 - [x] Confirm the published tutor works for visitors without their own AI key (live AI summary and reset verified)
 - [x] Recheck tutor behavior (24 tests passed); verify repository is public with only main and source below 10 MB
-- [ ] Export updated source to public PROMPTWAR main and verify remote file contents
+- [x] Export updated source to public PROMPTWAR main and verify all 130 remote files (836,295 source bytes)
