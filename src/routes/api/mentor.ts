@@ -1,20 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { streamResponse } from "@lovable.dev/ai-gateway";
-import { z } from "zod";
+import { MentorRequest } from "@/lib/mentor-schema";
 import { AI_MODEL } from "@/lib/ai-config.server";
 import { MENTOR_RULES, mentorContext } from "@/lib/mentor.server";
 
-const Body = z.object({
-  kind: z.enum(["problem", "practice", "general"]),
-  id: z.string().max(100),
-  messages: z.array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().min(1).max(4000) })).min(1).max(40),
-});
 
 export const Route = createFileRoute("/api/mentor")({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        const parsed = Body.safeParse(await request.json().catch(() => null));
+        const parsed = MentorRequest.safeParse(await request.json().catch(() => null));
         if (!parsed.success) return new Response("Invalid request", { status: 400 });
         const { kind, id, messages } = parsed.data;
         const ctx = mentorContext(kind, id);

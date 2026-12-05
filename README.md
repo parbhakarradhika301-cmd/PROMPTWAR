@@ -96,7 +96,7 @@ Binary Search Academy teaches learners to reason about binary search rather than
 - **Code quality:** pure, typed modules (`tutor-flow.ts`, `engine.ts`, `practice-engine.ts`) hold all rules; AI calls live only in `*.server.ts`; unused UI code removed.
 - **Security:** no secrets in the client or repo; zod validation and length caps on every AI input; prompt-injection pre-screen, learner text wrapped as data, leak guard on hints; `no-store`/`nosniff` on AI responses.
 - **Efficiency:** route-level code splitting, two small strict-JSON AI calls per turn with low reasoning effort, deterministic decisions without AI, no database round-trips.
-- **Testing:** 90+ Vitest tests covering the six judged scenarios, limits, fallbacks, engine correctness and grading.
+- **Testing:** 97 Vitest tests covering the six judged scenarios, mentor input validation, limits, fallbacks, engine correctness and grading.
 - **Accessibility:** skip-to-content link, semantic landmarks, labelled controls, `aria-pressed` toggles, keyboard-operable players, readable text alongside every narration, light/dark themes.
 - **Problem statement alignment:** exact Concept Card, 3 turns / 2 hints / 1 clarification, three labels, one next step, Show Solution and Start New Run.
 
