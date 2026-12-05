@@ -38,7 +38,7 @@ export const Route = createFileRoute("/api/mentor")({
               controller.close();
             },
           });
-          return new Response(body, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } });
+          return new Response(body, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff" } });
         } catch (e) {
           console.error("mentor error", e);
           const status = typeof e === "object" && e && "status" in e && typeof e.status === "number" ? e.status : 500;

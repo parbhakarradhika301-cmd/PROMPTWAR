@@ -127,8 +127,9 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground">Skip to main content</a>
       <SiteHeader />
-      <main className="min-h-[calc(100vh-4rem)]">
+      <main id="main-content" tabIndex={-1} className="min-h-[calc(100vh-4rem)]">
         <Outlet />
       </main>
       <footer className="border-t border-primary/10 bg-stage/40 px-4 py-8 text-center">
