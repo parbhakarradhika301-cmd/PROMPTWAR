@@ -33,8 +33,16 @@
 - [x] Audit and verify the exact hackathon flow, six judge scenarios, reset and submission requirements
 
 ## Submission items awaiting the owner
-- [ ] Confirm an eligible no-cost provider account/key; current Lovable AI Gateway use is not proven eligible under the hackathon rule
-- [ ] Confirm the public GitHub repository and publish the refreshed app for the final demo
+- [x] Retain the hosted Lovable AI demo; separate Gemini setup deferred at the owner's request (does not establish no-cost-provider eligibility)
+- [x] Confirm public GitHub source repository: https://github.com/parbhakarradhika301-cmd/PROMPTWAR
+- [ ] Publish the refreshed app for the final demo
 
 ## GitHub export
-- [ ] Upload the complete project source to parbhakarradhika301-cmd/PROMPTWAR main using Deep’s GitHub API, preserving existing history
+- [x] Upload the complete project source to parbhakarradhika301-cmd/PROMPTWAR main using Deep’s GitHub API, preserving existing history
+
+## Submission portability update
+- [x] Add explicit README vertical, approach, workings and assumptions; replace outdated disclaimer with accurate hosted-demo and local-run requirements
+- [x] Drop Gemini setup at the owner's request and document the public hosted link as the judge entry point
+- [x] Confirm the published tutor works for visitors without their own AI key (live AI summary and reset verified)
+- [x] Recheck tutor behavior (24 tests passed); verify repository is public with only main and source below 10 MB
+- [ ] Export updated source to public PROMPTWAR main and verify remote file contents

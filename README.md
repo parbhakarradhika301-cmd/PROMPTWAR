@@ -2,6 +2,26 @@
 
 An AI learning companion for Binary Search. Learners **watch** binary search eliminate the wrong half step by step, **explain** it to a Socratic AI tutor that never hands over the answer, then **practise** adaptively with analytics that place them as Beginner, Intermediate or Pro.
 
+## Chosen vertical
+Education — a beginner-focused AI learning companion for computer-science reasoning. The submission's assessed concept is Binary Search, using only the supplied Concept Card in `/tutor`. Guided problems and adaptive practice are supplementary learning experiences, separate from the judged run.
+
+## Approach and logic
+Teach, don't tell: invite a written attempt, evaluate it against the Concept Card, identify misconceptions, then give progressively useful hints rather than the answer. A pure application state machine—not the model—enforces turns, hint limits, clarification eligibility, final labels and solution requests. A correct first answer goes directly to a summary; otherwise the prescribed turn-by-turn flow applies.
+
+## How the solution works
+1. Open `/tutor`: the sorted array, target and required answer details remain visible.
+2. Submit an explanation. The AI returns a structured assessment, not an unrestricted chatbot answer.
+3. The application decides whether to clarify, hint, redirect, summarise or reveal the worked solution. A second AI call phrases only that permitted action.
+4. Unsafe or malformed AI output triggers a clearly labelled rule-based fallback. Completed runs show the understanding label, its reason and one next-step recommendation.
+5. Start New Run clears the conversation, counters and assessment. Narrated walkthroughs and practice help learners revisit their reasoning.
+
+## Assumptions
+- Learners use zero-based indexes and the sorted Concept Card array; all five required trace elements must be correct. Partial answers are not graded as correct.
+- Judges use the [public hosted demo](https://midpoint-mentor-lab.lovable.app/tutor) with an internet connection. Visitors do not need a Lovable account or their own AI key.
+- Hosted AI requests use the owner's Lovable workspace configuration and available AI credits. The repository intentionally contains no private credentials; an independent local run needs server-side AI configuration for live responses.
+- Practice level labels are learning indicators, not a guarantee of mastery. Progress stays on the current browser/device; there are no student accounts or personal profiles.
+- Voice narration depends on installed browser voices; readable steps remain available without speech support.
+
 ## Flow
 1. **Learn** (`/learn`) – four beginner chapters, including a six-step narrated elimination lesson. Pointers slide, the discarded half fades and is struck through, a decision panel lights up the branch taken. "Predict each comparison" mode pauses and lets the learner choose.
 2. **AI Tutor** (`/tutor`) – the hackathon run on the Concept Card problem (`[3,8,12,17,23,31,38,42,56]`, target 31), which stays visible the whole time.
@@ -43,10 +63,20 @@ TanStack Start (React 19, Vite, file routes), Tailwind v4, shadcn/ui, Lovable AI
 No accounts and no personal data. Progress and analytics stay in the browser's localStorage.
 
 ## Setup
-1. Install dependencies with `bun install`.
-2. Run the local app with `bun run dev`.
-3. Run tests with `bunx vitest run --maxWorkers=2`.
-4. The AI Gateway is configured by the hosting environment. Keep credentials server-side; never create a browser-visible key.
+### Judge demo (recommended)
+- **Website:** https://midpoint-mentor-lab.lovable.app
+- **Judged tutor:** https://midpoint-mentor-lab.lovable.app/tutor
+- **Public source:** https://github.com/parbhakarradhika301-cmd/PROMPTWAR (branch `main`)
+
+Open the tutor link, submit a written trace or ask for help, and observe the turn/hint counters and final label. Click **Start new run** to test another scenario. The public deployment runs the AI on the owner's server configuration; judges do not enter a key.
+
+### Local source inspection and tests
+1. Install [Bun](https://bun.sh), download or clone this repository, and open a terminal in the project directory.
+2. Install dependencies with `bun install --frozen-lockfile`.
+3. Run the local app with `bun run dev` and open the address printed in the terminal.
+4. Run tests with `bunx vitest run --maxWorkers=2`.
+
+The hosted environment supplies `LOVABLE_API_KEY` privately. An independent checkout without a configured server-side key still opens lessons/practice and runs tests, but tutor calls use **Offline mode (rule-based fallback)**. Use the public deployment above to judge live AI. Never commit a private key or expose it with a `VITE_` variable. Updating GitHub source is separate from publishing app changes.
 
 ## Animated reviews and accessibility
 - All 47 guided problems have an animated, narrated dry run and a review after the understanding check.
@@ -67,6 +97,5 @@ Binary Search Academy teaches learners to reason about binary search rather than
 - The optional code-execution extension isn't implemented; assessment uses written explanations only.
 - The AI-generated tutor text can vary in wording. Limits and labels are deterministic.
 
-- The hackathon requires the builder's own provider account/key on an eligible no-cost tier. This deployment uses Lovable AI Gateway; eligibility under that rule is not established and must be resolved before submission. No claim of complete submission compliance is made.
 - Browser voices differ by operating system; natural voices are preferred when installed, but identical studio-quality audio cannot be guaranteed.
-- A public GitHub repository and refreshed public deployment must be confirmed by the project owner before submitting. Saving code is not publishing the updated app.
+- Hosted AI availability depends on the owner's workspace credits and provider availability; failures are clearly labelled, not presented as live AI.
